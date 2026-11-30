@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas y Lana Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, de niños, como un salón recreativo de noche
+   IDEA: un letrero de neón en una pared de ladrillo, y cada juego es una máquina con su cartel encendido
+   PICTURE: el letrero "Lucas y Lana Games" (la imagen de los niños) ocupa la cabecera; cada tarjeta lleva su escena en neón
+   COLOUR and TYPE: pared azul noche, neón cian, neón rojo-naranja para títulos, amarillo como acento; Bungee + Nunito
+   LAYOUT: cabecera de pared completa, texto en un cartel, tarjetas en rejilla que se apilan en el móvil */
+:root{color-scheme:dark;--bg:#151a45;--wall:#1e2457;--ink:#eaf9ff;--soft:#b9cbe8;--cyan:#9ff8ff;--cyanG:#00b4ff;--red:#ffb08a;--redG:#ff3412;--yel:#ffe066}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wall{background-color:var(--wall);background-image:radial-gradient(ellipse at 50% 40%,rgba(70,80,190,.45),rgba(5,6,26,.7) 75%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 1.5H80M0 21.5H80M1.5 0V20M41.5 20V40' stroke='%23121640' stroke-width='3'/%3E%3C/svg%3E")}
+header{padding:clamp(12px,3vw,32px) 16px 0;display:flex;justify-content:center}
+.sign{width:min(640px,100%);height:auto;display:block}
+.neonC{filter:drop-shadow(0 0 3px #5ef2ff) drop-shadow(0 0 12px var(--cyanG))}
+.neonR{filter:drop-shadow(0 0 2px #ff7a4d) drop-shadow(0 0 10px var(--redG)) drop-shadow(0 0 22px #ff2200)}
+.flick{animation:flick 6s infinite}
+@keyframes flick{0%,92%,96%,100%{opacity:1}93%,95%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.flick{animation:none}}
+main{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px) 56px}
+.intro{margin:8px auto 48px;max-width:760px;text-align:center;border:3px solid var(--cyan);border-radius:28px;padding:clamp(22px,4vw,40px);background:rgba(10,12,40,.55);box-shadow:0 0 6px #5ef2ff,0 0 22px rgba(0,180,255,.55),inset 0 0 18px rgba(0,180,255,.25)}
+.intro p{margin:0;font-size:clamp(19px,2.4vw,24px);font-weight:800;line-height:1.45;text-wrap:balance}
+.intro .ages{color:var(--cyan)}
+.free{display:block;margin:18px 0 6px;font-family:Bungee,system-ui,sans-serif;font-size:clamp(34px,6vw,52px);line-height:1.05;color:var(--yel);text-shadow:0 0 4px #ffd23f,0 0 16px #ff9d00,0 0 32px #ff7b00}
+.intro .last{font-size:clamp(17px,2vw,20px);font-weight:600;color:var(--soft)}
+h2{font-family:Bungee,system-ui,sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 24px;text-align:center;color:transparent;-webkit-text-stroke:1.6px var(--red);filter:drop-shadow(0 0 2px #ff7a4d) drop-shadow(0 0 10px var(--redG))}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+.card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#0d1035;border:2px solid rgba(159,248,255,.55);box-shadow:0 0 14px rgba(0,180,255,.35);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 6px #5ef2ff,0 0 28px rgba(0,180,255,.7)}
+@media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
+.scene{aspect-ratio:16/10;display:block;width:100%;height:auto}
+.body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{margin:0;font-family:Bungee,system-ui,sans-serif;font-weight:400;font-size:30px;line-height:1.05;color:var(--cyan);text-shadow:0 0 4px #5ef2ff,0 0 14px var(--cyanG)}
+.sub{margin:0;font-size:14px;font-weight:800;color:var(--yel);letter-spacing:.02em}
+.body p{margin:0;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:800 17px Nunito,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.play{background:var(--yel);color:#1a1440;box-shadow:0 0 14px rgba(255,190,40,.6)}
+.play:hover{background:#fff1a8}
+.code{border:2px solid var(--cyan);color:var(--cyan)}
+.code:hover{background:rgba(159,248,255,.12)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.tip{margin:36px auto 0;max-width:640px;text-align:center;font-size:15px;color:var(--soft)}
+footer{text-align:center;padding:28px 16px 36px;font-size:15px;color:var(--soft);border-top:1px solid rgba(159,248,255,.2)}
+footer b{color:var(--cyan)}
+</style>
+</head>
+<body>
+<div class="wall">
+<header>
+<svg class="sign" viewBox="20 70 760 640" role="img" aria-label="Lucas y Lana Games: letrero de neón con una nube, un mando, un joystick, un trofeo y rayos">
+<defs>
+<path id="cloud" d="M175 470 A60 60 0 0 1 160 360 A75 75 0 0 1 270 270 A95 95 0 0 1 440 230 A80 80 0 0 1 590 290 A65 65 0 0 1 640 400 A55 55 0 0 1 625 470 A60 60 0 0 1 520 500 A70 70 0 0 1 400 510 A60 60 0 0 1 280 500 A55 55 0 0 1 175 470 Z"/>
+<path id="bolt" d="M13 2L4 14h7l-2 8 11-13h-7z"/>
+</defs>
+<g class="neonC" fill="none" stroke="#9ff8ff" stroke-linecap="round" stroke-linejoin="round">
+<use href="#cloud" stroke-width="6"/>
+<use href="#cloud" stroke-width="3" opacity=".7" transform="translate(400 380) scale(.9) translate(-400 -380)"/>
+<path stroke-width="5" d="M400 120V170M300 150L318 192M500 150L482 192M120 470H80M680 470H720M400 580V630M300 590L285 630M500 590L515 630"/>
+<g stroke-width="1.4" transform="translate(80 150) rotate(-14 52 52) scale(4.33)"><path d="M6 8h12a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.3 1.9L15 13.5H9l-1.7 1.9A3 3 0 0 1 2 13.5V12a4 4 0 0 1 4-4z"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r=".7"/><circle cx="18" cy="13" r=".7"/></g>
+<use href="#bolt" stroke-width="1.4" transform="translate(585 110) rotate(12 40 40) scale(3.33)"/>
+<g stroke-width="1.4" transform="translate(670 250) rotate(10 48 48) scale(4)"><circle cx="12" cy="6" r="3"/><path d="M12 9v7M5 16h14l1 4H4z"/><circle cx="17" cy="18" r=".6"/></g>
+<path stroke-width="1.5" transform="translate(30 350) rotate(-10 35 35) scale(2.92)" d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>
+<use href="#bolt" stroke-width="1.5" transform="translate(40 520) rotate(-20 35 35) scale(2.92)"/>
+<g stroke-width="1.4" transform="translate(170 600) scale(3.17)"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5v5"/></g>
+<path stroke-width="1.4" transform="translate(368 640) scale(2.67)" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>
+<g stroke-width="1.4" transform="translate(545 595) rotate(8 42 42) scale(3.5)"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M10 17h4M8.5 20h7"/></g>
+<use href="#bolt" stroke-width="1.5" transform="translate(690 520) rotate(18 37 37) scale(3.08)"/>
+<path stroke-width="1.4" transform="translate(200 90) rotate(-8 30 30) scale(2.5)" d="M12 3l2.6 6 6.4.3-5 4.1 1.7 6.6-5.7-3.6-5.7 3.6 1.7-6.6-5-4.1 6.4-.3z"/>
+</g>
+<g class="neonR flick" transform="rotate(-6 400 385)" fill="none" stroke="#ffb08a" font-family="Bungee, Impact, sans-serif" text-anchor="middle">
+<text x="400" y="365" font-size="44" stroke-width="2.5" letter-spacing="1">LUCAS Y LANA</text>
+<text x="400" y="455" font-size="96" stroke-width="3.5" letter-spacing="2">GAMES</text>
+</g>
+</svg>
+</header>
+
+<main>
+<section class="intro" aria-label="Quiénes somos">
+<p>Somos <span class="ages">Lucas, de 11 años,</span> y <span class="ages">Lana, de 8 años,</span> y hemos hecho estos juegos con la ayuda de la IA</p>
+<span class="free">¡SON GRATIS!</span>
+<p class="last">Bájatelos y juega todo lo que quieras.</p>
+</section>
+
+<h2>Nuestros juegos</h2>
+<div class="games" id="games"></div>
+
+<p class="tip">Truco: abre un juego en el móvil y elige «Añadir a pantalla de inicio» en el menú del navegador. Así lo tendrás como una app más.</p>
+</main>
+</div>
+
+<footer>Hecho con mucha ilusión por <b>Lucas y Lana</b> · con ayuda de la IA</footer>
+
+<script>
+{
+const ic={
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>',
+  code:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>'
+};
+const scenes={
+  rapid:`<svg class="scene" viewBox="0 0 320 200" aria-hidden="true">
+    <rect width="320" height="200" fill="#0a0d2e"/>
+    <path d="M110 0h100l40 200H70z" fill="#141a4a"/>
+    <g fill="none" stroke-linecap="round" class="neonC">
+      <path d="M110 0L70 200M210 0l40 200" stroke="#9ff8ff" stroke-width="3"/>
+      <path d="M160 6v22M160 48v26M160 96v30M160 150v36" stroke="#ffe066" stroke-width="4"/>
+    </g>
+    <g class="neonR" fill="none" stroke="#ffb08a" stroke-width="3" stroke-linejoin="round">
+      <rect x="112" y="118" width="34" height="58" rx="10"/><path d="M118 134h22M118 162h22"/>
+    </g>
+    <g class="neonC" fill="none" stroke="#9ff8ff" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="178" y="36" width="28" height="46" rx="8"/><path d="M183 48h18M183 70h18"/>
+    </g>
+    <g fill="none" stroke="#ffe066" stroke-width="2.5" style="filter:drop-shadow(0 0 6px #ff9d00)">
+      <circle cx="190" cy="132" r="9"/><circle cx="196" cy="104" r="7"/><path d="M190 128v8"/>
+    </g>
+    <path d="M30 200l24-60 24 60M270 200l-20-50-20 50" fill="#0f1440" stroke="#9ff8ff" stroke-width="2" class="neonC"/>
+  </svg>`,
+  deepy:`<svg class="scene" viewBox="0 0 320 200" aria-hidden="true">
+    <rect width="320" height="200" fill="#071a3a"/>
+    <g fill="#0b1030" class="neonC" stroke="#9ff8ff" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 0h320v40l-30 22-40-12-40 26-40-10-50 22-40-14-40 20-40-16z"/>
+      <path d="M0 200h320v-46l-36-18-44 20-40-22-44 26-36-14-44 24-40-20-36 16z"/>
+    </g>
+    <g class="neonR" fill="none" stroke="#ffb08a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M96 96h80a20 20 0 0 1 0 40H96a20 20 0 0 1 0-40z"/>
+      <path d="M126 96v-14h22v14M137 82v-10h12"/>
+      <circle cx="116" cy="116" r="6"/><circle cx="142" cy="116" r="6"/>
+      <path d="M76 108l-12-8v32l12-8"/>
+    </g>
+    <g fill="none" stroke="#9ff8ff" stroke-width="2" class="neonC">
+      <circle cx="214" cy="104" r="6"/><circle cx="236" cy="88" r="4"/><circle cx="252" cy="110" r="8"/><circle cx="278" cy="94" r="5"/>
+    </g>
+  </svg>`
+};
+const games=[
+  {id:'rapid',name:'RAPID',sub:'Endless Highway',text:'Mantén pulsada la pantalla para correr, esquiva el tráfico a izquierda y derecha y recoge monedas. ¿Cuántos metros aguantarás?',play:'https://marcosurroz.github.io/RAPID',code:'https://github.com/marcosurroz/rapid'},
+  {id:'deepy',name:'DEEPY',sub:'Aventura submarina',text:'Pilota tu submarino por cuevas cada vez más estrechas, recoge burbujas y bate tu récord de metros.',play:'https://marcosurroz.github.io/Deepy',code:'https://github.com/marcosurroz/Deepy'}
+];
+document.getElementById('games').innerHTML=games.map(g=>`
+  <article class="card">
+    ${scenes[g.id]}
+    <div class="body">
+      <h3>${g.name}</h3>
+      <p class="sub">${g.sub}</p>
+      <p>${g.text}</p>
+      <div class="btns">
+        <a class="btn play" href="${g.play}" target="_blank" rel="noopener">${ic.play}Jugar</a>
+        ${g.code?`<a class="btn code" href="${g.code}" target="_blank" rel="noopener">${ic.code}Descargar</a>`:''}
+      </div>
+    </div>
+  </article>`).join('');
+}
+</script>
+</body>
+</html>
